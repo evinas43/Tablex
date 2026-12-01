@@ -2,8 +2,7 @@
 
 namespace TableX.Models
 {
-    // Respuesta de POST api/auth/login:
-    // { "token": "...", "expiresAt": "...", "user": { "id": 1, "username": "caja", "role": "caja" } }
+    // Lo que devuelve la API al hacer login
     public class LoginResponse
     {
         public string? Token { get; set; }

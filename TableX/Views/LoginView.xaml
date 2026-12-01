@@ -7,10 +7,9 @@
 
     <UserControl.Resources>
 
-        <!-- ===================== CONVERTERS ===================== -->
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <!-- ===================== PALETA ===================== -->
+        <!-- Colores -->
         <SolidColorBrush x:Key="TxOrange"           Color="#FF5A26"/>
         <SolidColorBrush x:Key="TxInk"              Color="#0A0A0A"/>
         <SolidColorBrush x:Key="TxText"             Color="#3F3F46"/>
@@ -20,9 +19,7 @@
         <SolidColorBrush x:Key="TxInputBorder"      Color="#E4E4E7"/>
         <SolidColorBrush x:Key="TxInputBorderHover" Color="#D4D4D8"/>
 
-        <!-- ===================== ICONOS (vectoriales) ===================== -->
-
-        <!-- Marca del logo: barra negra + X naranja -->
+        <!-- Logo -->
         <DrawingImage x:Key="TablexLogoMark">
             <DrawingImage.Drawing>
                 <DrawingGroup>
@@ -47,7 +44,7 @@
             </DrawingImage.Drawing>
         </DrawingImage>
 
-        <!-- Icono de app: cuadrado oscuro + barra clara + X naranja -->
+        <!-- Icono de la app -->
         <DrawingImage x:Key="TablexAppIcon">
             <DrawingImage.Drawing>
                 <DrawingGroup>
@@ -77,7 +74,7 @@
             </DrawingImage.Drawing>
         </DrawingImage>
 
-        <!-- ===================== FOCO (solo navegación con teclado) ===================== -->
+        <!-- Borde naranja al moverse con el teclado -->
         <Style x:Key="TxFocusVisual">
             <Setter Property="Control.Template">
                 <Setter.Value>
@@ -89,7 +86,7 @@
             </Setter>
         </Style>
 
-        <!-- ===================== TEXTBOX con placeholder (usa Tag) ===================== -->
+        <!-- Campo de texto. El texto gris de ayuda va en Tag -->
         <Style x:Key="TxTextBox" TargetType="TextBox">
             <Setter Property="Height" Value="42"/>
             <Setter Property="FontSize" Value="14"/>
@@ -147,8 +144,7 @@
             </Setter>
         </Style>
 
-        <!-- ===================== TECLADO PIN ===================== -->
-        <!-- Focusable=False: pulsar una tecla no quita el foco, así Enter sigue lanzando el login -->
+        <!-- Las teclas no cogen el foco, así Enter sigue haciendo login -->
         <Style x:Key="TxKeyButton" TargetType="Button">
             <Setter Property="Height" Value="50"/>
             <Setter Property="Margin" Value="4"/>
@@ -186,7 +182,7 @@
             </Setter>
         </Style>
 
-        <!-- Teclas "Borrar" y retroceso: sin fondo ni borde hasta pasar el ratón -->
+        <!-- Teclas Borrar y retroceso, sin fondo -->
         <Style x:Key="TxKeyGhostButton" TargetType="Button" BasedOn="{StaticResource TxKeyButton}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
@@ -195,7 +191,6 @@
             <Setter Property="Foreground" Value="{StaticResource TxText}"/>
         </Style>
 
-        <!-- ===================== BOTONES ===================== -->
         <Style x:Key="TxButtonBase" TargetType="Button">
             <Setter Property="Height" Value="40"/>
             <Setter Property="FontSize" Value="13.5"/>
@@ -222,7 +217,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Negro (acción principal) -->
+        <!-- Botón negro -->
         <Style x:Key="TxPrimaryButton" TargetType="Button" BasedOn="{StaticResource TxButtonBase}">
             <Setter Property="Background" Value="#0A0A0A"/>
             <Setter Property="Foreground" Value="White"/>
@@ -236,7 +231,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Enlaces del pie (Terms / Privacy) -->
         <Style x:Key="TxLink" TargetType="Hyperlink">
             <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
             <Setter Property="TextDecorations" Value="{x:Null}"/>
@@ -248,7 +242,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- ===================== TOAST ===================== -->
+        <!-- Animaciones del aviso (toast) -->
         <Storyboard x:Key="ShowToast">
             <DoubleAnimation Storyboard.TargetName="Toast"
                              Storyboard.TargetProperty="Opacity"
@@ -270,8 +264,7 @@
 
     <Grid>
 
-        <!-- ===================== CONTENIDO CENTRADO ===================== -->
-        <!-- ScrollViewer: si la ventana es más baja que el formulario, se puede hacer scroll -->
+        <!-- Si la ventana es baja, se puede hacer scroll -->
         <ScrollViewer VerticalScrollBarVisibility="Auto"
                       Focusable="False">
         <StackPanel HorizontalAlignment="Center"
@@ -279,7 +272,7 @@
                     Margin="0,24"
                     Width="370">
 
-            <!-- LOGO -->
+            <!-- Logo grande -->
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Center"
                         Margin="0,0,0,40">
@@ -298,14 +291,13 @@
                 </TextBlock>
             </StackPanel>
 
-            <!-- CARD -->
+            <!-- Tarjeta del login -->
             <Border Background="{StaticResource TxCard}"
                     CornerRadius="12"
                     Padding="20,24,20,22">
 
                 <StackPanel>
 
-                    <!-- Título -->
                     <TextBlock Text="Iniciar Sesión"
                                FontSize="22"
                                FontWeight="SemiBold"
@@ -321,13 +313,11 @@
                                HorizontalAlignment="Center"
                                Margin="0,6,0,0"/>
 
-                    <!-- Usuario -->
                     <TextBox Style="{StaticResource TxTextBox}"
                              Tag="Nombre de usuario..."
                              Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
                              Margin="0,20,0,0"/>
 
-                    <!-- PIN: cabecera "PIN  0/4" -->
                     <Grid Margin="0,18,0,0">
                         <TextBlock Text="PIN"
                                    FontSize="12"
@@ -339,7 +329,7 @@
                                    HorizontalAlignment="Right"/>
                     </Grid>
 
-                    <!-- PIN: un círculo por dígito, se rellena al escribirlo -->
+                    <!-- Un círculo por cada número del PIN -->
                     <ItemsControl ItemsSource="{Binding PinDots}"
                                   HorizontalAlignment="Center"
                                   Focusable="False"
@@ -367,7 +357,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <!-- PIN: teclado (Margin negativo para que las teclas queden alineadas con el resto) -->
+                    <!-- Teclado del PIN (margen negativo para que quede alineado) -->
                     <UniformGrid Columns="3" Margin="-4,0,-4,0">
                         <Button Style="{StaticResource TxKeyButton}" Content="1" Command="{Binding AddDigitCommand}" CommandParameter="1"/>
                         <Button Style="{StaticResource TxKeyButton}" Content="2" Command="{Binding AddDigitCommand}" CommandParameter="2"/>
@@ -382,7 +372,6 @@
                         <Button Style="{StaticResource TxKeyGhostButton}" Content="Borrar" Command="{Binding ClearPinCommand}"/>
                         <Button Style="{StaticResource TxKeyButton}" Content="0" Command="{Binding AddDigitCommand}" CommandParameter="0"/>
                         <Button Style="{StaticResource TxKeyGhostButton}" Command="{Binding DeleteDigitCommand}" ToolTip="Borrar último dígito">
-                            <!-- Icono de retroceso -->
                             <Path Data="M7,1 H19 A2,2 0 0 1 21,3 V13 A2,2 0 0 1 19,15 H7 L1,8 Z M10.5,5.5 L15.5,10.5 M15.5,5.5 L10.5,10.5"
                                   Stroke="{StaticResource TxInk}"
                                   StrokeThickness="1.6"
@@ -392,7 +381,7 @@
                         </Button>
                     </UniformGrid>
 
-                    <!-- Botón principal (Enter lo activa) -->
+                    <!-- Botón de entrar (también con Enter) -->
                     <Button Style="{StaticResource TxPrimaryButton}"
                             Margin="0,14,0,0"
                             IsDefault="True"
@@ -407,7 +396,6 @@
                         </StackPanel>
                     </Button>
 
-                    <!-- Pie legal -->
                     <TextBlock FontSize="12"
                                Foreground="{StaticResource TxMuted}"
                                TextWrapping="Wrap"
@@ -416,7 +404,7 @@
                                MaxWidth="290"
                                HorizontalAlignment="Center"
                                Margin="0,22,0,0">
-                        <!-- Los saltos de línea entre elementos ya cuentan como un espacio -->
+                        <!-- Los saltos de línea ya cuentan como espacio -->
                         <Run Text="By clicking continue, you agree to our"/>
                         <Hyperlink Style="{StaticResource TxLink}">Terms of Service</Hyperlink>
                         <Run Text="and"/>
@@ -428,7 +416,7 @@
         </StackPanel>
         </ScrollViewer>
 
-        <!-- ===================== LOADING ===================== -->
+        <!-- Pantalla de carga -->
         <Grid Background="#B3E7E5E0"
               Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
 
@@ -436,10 +424,8 @@
                   HorizontalAlignment="Center"
                   VerticalAlignment="Center">
 
-                <!-- Pista -->
                 <Ellipse Stroke="#D9D7D1" StrokeThickness="4"/>
 
-                <!-- Arco que gira -->
                 <Ellipse Stroke="{StaticResource TxOrange}"
                          StrokeThickness="4"
                          StrokeDashArray="18 100"
@@ -468,7 +454,7 @@
             </Grid>
         </Grid>
 
-        <!-- ===================== TOAST ===================== -->
+        <!-- Aviso (toast) -->
         <Border x:Name="Toast"
                 Background="White"
                 BorderBrush="{StaticResource TxInputBorder}"

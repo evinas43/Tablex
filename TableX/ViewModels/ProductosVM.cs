@@ -12,7 +12,7 @@ using TableX.Utilities;
 
 namespace TableX.ViewModels
 {
-    // Una opción del desplegable de tipo: el valor que entiende la API y el texto que se ve
+    // Opción del desplegable de tipo
     public class TipoOption
     {
         public TipoOption(string value, string label)
@@ -25,7 +25,7 @@ namespace TableX.ViewModels
         public string Label { get; }
     }
 
-    // Pestaña Productos: añadir productos y ver los que hay
+    // Pestaña Productos
     public class ProductosVM : ViewModelBase
     {
         private readonly NavigationVM _navigation;
@@ -38,14 +38,11 @@ namespace TableX.ViewModels
 
             CrearProductoCommand = new RelayCommand(async _ => await CrearProductoAsync(), _ => !IsBusy);
 
-            // Se cargan al abrir la pestaña (el ViewModel se crea cada vez que se pulsa)
             _ = LoadProductosAsync();
         }
 
-        // Ordenados por nombre
         public ObservableCollection<Producto> Productos { get; } = new ObservableCollection<Producto>();
 
-        // "12 productos" en la cabecera del listado
         public string TotalText => Productos.Count == 1 ? "1 producto" : $"{Productos.Count} productos";
 
         public IReadOnlyList<TipoOption> Tipos { get; } = new List<TipoOption>
@@ -55,8 +52,6 @@ namespace TableX.ViewModels
         };
 
         public RelayCommand CrearProductoCommand { get; }
-
-        // ---------- Formulario "Añadir producto" ----------
 
         private string _nombre = string.Empty;
         public string Nombre
@@ -69,7 +64,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // "comestible" o "bebida" (SelectedValue del desplegable)
         private string? _tipo = "comestible";
         public string? Tipo
         {
@@ -81,7 +75,7 @@ namespace TableX.ViewModels
             }
         }
 
-        // Texto tal cual lo escribe el usuario: "1,50" o "1.50"
+        // Lo que escribe el usuario, "1,50" o "1.50"
         private string _precioText = string.Empty;
         public string PrecioText
         {
@@ -93,7 +87,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Error o confirmación bajo el formulario. null = no se muestra
         private string? _formMessage;
         public string? FormMessage
         {
@@ -105,9 +98,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // ---------- Estado ----------
-
-        // Cargando o creando: el botón "+" se desactiva
         private bool _isBusy;
         public bool IsBusy
         {
@@ -122,7 +112,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Texto bajo el listado: cargando, sin productos o error. null = no se muestra
         private string? _statusMessage;
         public string? StatusMessage
         {
@@ -133,8 +122,6 @@ namespace TableX.ViewModels
                 OnPropertyChanged();
             }
         }
-
-        // ---------- Acciones ----------
 
         private async Task LoadProductosAsync()
         {
@@ -167,7 +154,7 @@ namespace TableX.ViewModels
             if (IsBusy)
                 return;
 
-            // Mismas reglas que la API (ProductoRequest)
+            // Mismas reglas que la API
             var nombre = Nombre.Trim();
             if (nombre.Length == 0 || nombre.Length > 100)
             {
@@ -194,13 +181,13 @@ namespace TableX.ViewModels
 
                 var nuevo = await _productos.CreateAsync(nombre, Tipo, precio);
 
-                // Se inserta en su sitio para que el listado siga ordenado por nombre
+                // Se mete en su sitio para que siga ordenado
                 var index = Productos.TakeWhile(p =>
                     string.Compare(p.Name, nuevo.Name, StringComparison.CurrentCultureIgnoreCase) < 0).Count();
                 Productos.Insert(index, nuevo);
                 StatusMessage = null;
 
-                // Formulario limpio para el siguiente (el tipo se mantiene)
+                // Se vacía el formulario (el tipo se queda)
                 Nombre = string.Empty;
                 PrecioText = string.Empty;
                 FormMessage = $"«{nuevo.Name}» añadido";
@@ -216,7 +203,7 @@ namespace TableX.ViewModels
             }
         }
 
-        // Acepta coma o punto como decimal y como máximo 2 decimales: "1,5" "1.50" "12"
+        // Acepta coma o punto, y como mucho 2 decimales
         private static bool TryParsePrecio(string text, out decimal precio)
         {
             var normalizado = text.Trim().Replace(',', '.');
@@ -229,7 +216,6 @@ namespace TableX.ViewModels
 
         private static string ErrorText(Exception ex) => ex switch
         {
-            // 400 datos no válidos, 401 sin token, 403 sin permiso, 500...
             HttpRequestException { StatusCode: not null } http => $"Error del servidor ({(int)http.StatusCode.Value})",
             HttpRequestException => "No se puede conectar con el servidor",
             TaskCanceledException => "El servidor no responde",

@@ -7,7 +7,7 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
 
-        <!-- Cada ViewModel se pinta con su View cuando NavigationVM.CurrentView cambia -->
+        <!-- Qué vista se usa para cada ViewModel -->
         <DataTemplate DataType="{x:Type vm:LoginVM}">
             <views:LoginView/>
         </DataTemplate>
@@ -32,7 +32,6 @@
             <views:UserListView/>
         </DataTemplate>
 
-        <!-- Panel de editar usuario: se muestra dentro de UserListView -->
         <DataTemplate DataType="{x:Type vm:UserEditVM}">
             <views:UserEditView/>
         </DataTemplate>

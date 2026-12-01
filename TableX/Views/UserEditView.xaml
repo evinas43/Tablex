@@ -5,13 +5,12 @@
              FontFamily="Inter, Segoe UI"
              UseLayoutRounding="True">
 
-    <!-- Su DataContext es un UserEditVM. Los estilos están en Styles/FormStyles.xaml -->
+    <!-- Los estilos están en Styles/FormStyles.xaml -->
     <UserControl.Resources>
         <ResourceDictionary Source="/Styles/FormStyles.xaml"/>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <!-- Tarjeta centrada -->
         <Border MaxWidth="560"
                 Margin="32"
                 VerticalAlignment="Top"
@@ -22,14 +21,12 @@
                 Padding="28">
             <StackPanel>
 
-                <!-- ========== Volver ========== -->
                 <Button Style="{StaticResource TxBackButton}"
                         Content="Volver"
                         Command="{Binding BackCommand}"/>
 
                 <Border Height="1" Background="{StaticResource TxLine}" Margin="0,16,0,24"/>
 
-                <!-- ========== Cabecera: avatar + nombre ========== -->
                 <StackPanel Orientation="Horizontal">
                     <Border Width="72" Height="72"
                             CornerRadius="36"
@@ -55,7 +52,7 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- ========== Aviso de modo pruebas ========== -->
+                <!-- Aviso de modo pruebas -->
                 <Border Background="#FFF1EA"
                         BorderBrush="#FFD3BF"
                         BorderThickness="1"
@@ -70,7 +67,6 @@
                     </TextBlock>
                 </Border>
 
-                <!-- ========== Campos ========== -->
                 <TextBlock Style="{StaticResource TxFieldLabel}" Text="Nombre de usuario"/>
                 <TextBox Style="{StaticResource TxTextBox}"
                          Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"/>
@@ -88,7 +84,7 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
 
-                <!-- Resultado o error. Se oculta cuando StatusMessage es null -->
+                <!-- Mensaje de error -->
                 <TextBlock Text="{Binding StatusMessage}"
                            TextWrapping="Wrap"
                            FontSize="13"
@@ -105,7 +101,6 @@
                     </TextBlock.Style>
                 </TextBlock>
 
-                <!-- ========== Botones ========== -->
                 <Grid Margin="0,28,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

@@ -15,7 +15,6 @@ namespace TableX.Services
             _client = client;
         }
 
-        // GET api/productos -> todos los productos (necesita el token).
         public async Task<List<Producto>> GetAllAsync()
         {
             var response = await _client.GetAsync("api/productos");
@@ -25,8 +24,6 @@ namespace TableX.Services
             return await response.Content.ReadFromJsonAsync<List<Producto>>() ?? new List<Producto>();
         }
 
-        // POST api/productos -> crea el producto y lo devuelve (necesita token de caja).
-        // type: "comestible" o "bebida". Si la API responde con error (400, 401, 403...) lanza HttpRequestException.
         public async Task<Producto> CreateAsync(string name, string type, decimal precio)
         {
             var response = await _client.PostAsJsonAsync("api/productos", new { name, type, precio });

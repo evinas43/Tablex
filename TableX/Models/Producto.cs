@@ -1,6 +1,6 @@
 namespace TableX.Models
 {
-    // Producto tal como lo devuelve la API (ProductoDto): { "id": 1, "name": "Café", "type": "bebida", "precio": 1.50 }
+    // Producto como viene de la API
     public class Producto
     {
         public int Id { get; set; }

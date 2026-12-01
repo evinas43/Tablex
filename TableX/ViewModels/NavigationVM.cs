@@ -2,7 +2,7 @@
 
 namespace TableX.ViewModels
 {
-    // Es el DataContext de MainWindow: cambiando CurrentView se cambia de pantalla
+    // Cambiando CurrentView se cambia de pantalla
     public class NavigationVM : ViewModelBase
     {
         private object? _currentView;

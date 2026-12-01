@@ -15,11 +15,9 @@ namespace TableX.Services
             _client = client;
         }
 
-        // Devuelve token + usuario si el login es correcto, o null si el usuario/PIN no son válidos.
-        // Cualquier otro error de la API (400, 404, 500...) lanza HttpRequestException con su StatusCode.
+        // Devuelve null si el usuario o el PIN están mal
         public async Task<LoginResponse?> LoginAsync(string username, string pin)
         {
-            // La API espera POST api/auth/login con { "username": "...", "password": "..." }
             var response = await _client.PostAsJsonAsync(
                 "api/auth/login",
                 new { username, password = pin });

@@ -2,8 +2,7 @@ using System;
 
 namespace TableX.ViewModels
 {
-    // Una pestaña de la NavBar: qué texto e icono muestra y qué página abre.
-    // Cuál está seleccionada lo controla ShellVM.SelectedItem.
+    // Una pestaña de la NavBar
     public class NavItemVM
     {
         public NavItemVM(string title, string icon, Func<object> createPage)
@@ -15,7 +14,6 @@ namespace TableX.ViewModels
 
         public string Title { get; }
 
-        // Uno de los iconos de NavIcons
         public string Icon { get; }
 
         public Func<object> CreatePage { get; }

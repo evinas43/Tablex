@@ -5,15 +5,15 @@
              Background="#E7E5E0"
              FontFamily="Inter, Segoe UI">
 
-    <!-- Su DataContext es un UserListVM -->
+    <!-- Los datos vienen de UserListVM -->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Campos del formulario (TxTextBox, TxComboBox...) y colores de la app (TxInk, TxCard, TxLine...) -->
+                <!-- Colores y estilos de los campos -->
                 <ResourceDictionary Source="/Styles/FormStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Cabecera de columna -->
+            <!-- Estilos de la tabla -->
             <Style x:Key="TxHeader" TargetType="DataGridColumnHeader">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{StaticResource TxMuted}"/>
@@ -24,7 +24,6 @@
                 <Setter Property="BorderThickness" Value="0,0,0,1"/>
             </Style>
 
-            <!-- Celda: sin borde ni resaltado azul al seleccionar -->
             <Style x:Key="TxCell" TargetType="DataGridCell">
                 <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
                 <Setter Property="Template">
@@ -38,7 +37,6 @@
                 </Setter>
             </Style>
 
-            <!-- Fila -->
             <Style x:Key="TxRow" TargetType="DataGridRow">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="MinHeight" Value="52"/>
@@ -49,7 +47,7 @@
                 </Style.Triggers>
             </Style>
 
-            <!-- Botón Editar de la fila: solo el icono del lápiz (NavIcons.Pencil) -->
+            <!-- Botón del lápiz para editar -->
             <Style x:Key="TxEditButton" TargetType="Button">
                 <Setter Property="Foreground" Value="{StaticResource TxText}"/>
                 <Setter Property="Background" Value="Transparent"/>
@@ -84,7 +82,7 @@
                 </Setter>
             </Style>
 
-            <!-- Tarjeta: fondo claro, borde fino, esquinas redondeadas y sombra suave (igual que en Mesas y Productos) -->
+            <!-- Tarjeta (igual que en Mesas y Productos) -->
             <Style x:Key="TxCardBorder" TargetType="Border">
                 <Setter Property="Background" Value="{StaticResource TxCard}"/>
                 <Setter Property="BorderBrush" Value="{StaticResource TxLine}"/>
@@ -99,7 +97,7 @@
                 </Setter>
             </Style>
 
-            <!-- Botón "+": cuadrado naranja (igual que en Productos) -->
+            <!-- Botón + naranja -->
             <Style x:Key="TxAddButton" TargetType="Button">
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="Template">
@@ -124,7 +122,7 @@
                 </Setter>
             </Style>
 
-            <!-- Texto que se oculta cuando está vacío (mensaje del formulario) -->
+            <!-- Esconde el texto si está vacío -->
             <Style x:Key="TxHiddenWhenEmpty" TargetType="TextBlock">
                 <Style.Triggers>
                     <Trigger Property="Text" Value="">
@@ -140,10 +138,10 @@
 
     <Grid>
 
-    <!-- Panel de editar: aparece cuando EditingUser tiene valor (se pinta con UserEditView) -->
+    <!-- Panel de editar usuario (sale al pulsar el lápiz) -->
     <ContentControl Content="{Binding EditingUser}" Focusable="False"/>
 
-    <!-- Lista: se oculta mientras el panel de editar está abierto -->
+    <!-- Pantalla normal. Se esconde mientras se edita un usuario -->
     <Grid Margin="32">
         <Grid.Style>
             <Style TargetType="Grid">
@@ -156,9 +154,9 @@
             </Style>
         </Grid.Style>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Título -->
-            <RowDefinition Height="Auto"/> <!-- Añadir usuario -->
-            <RowDefinition Height="*"/>    <!-- Tabla -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <TextBlock Text="Usuarios"
@@ -167,7 +165,7 @@
                    Foreground="{StaticResource TxInk}"
                    Margin="0,0,0,16"/>
 
-        <!-- Tarjeta "Añadir usuario" -->
+        <!-- Añadir usuario -->
         <Border Grid.Row="1" Style="{StaticResource TxCardBorder}" Margin="0,0,0,20">
             <StackPanel>
                 <Grid>
@@ -202,7 +200,6 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- Campos: nombre, PIN, rol y botón "+" -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -219,7 +216,7 @@
 
                     <StackPanel Grid.Column="1" Margin="0,0,12,0">
                         <TextBlock Style="{StaticResource TxFieldLabel}" Text="PIN"/>
-                        <!-- PasswordBox no admite Binding: el PIN se pasa al ViewModel en el code-behind -->
+                        <!-- Muestra puntos. El PIN se pasa al ViewModel desde UserListView.xaml.cs -->
                         <PasswordBox x:Name="PinBox"
                                      Style="{StaticResource TxPasswordBox}"
                                      MaxLength="4"
@@ -250,7 +247,7 @@
                             AutomationProperties.Name="Añadir usuario"/>
                 </Grid>
 
-                <!-- Error o confirmación. Se oculta cuando FormMessage es null -->
+                <!-- Mensaje de error o de "usuario creado" -->
                 <TextBlock Text="{Binding FormMessage}"
                            Style="{StaticResource TxHiddenWhenEmpty}"
                            FontSize="13.5"
@@ -259,7 +256,7 @@
             </StackPanel>
         </Border>
 
-        <!-- Tarjeta con la tabla -->
+        <!-- Tabla de usuarios -->
         <Border Grid.Row="2"
                 Background="{StaticResource TxCard}"
                 BorderBrush="{StaticResource TxLine}"
@@ -268,7 +265,7 @@
                 Padding="8">
             <DockPanel>
 
-            <!-- Cargando / sin usuarios / error. Se oculta cuando StatusMessage es null -->
+            <!-- "Cargando...", "No hay usuarios" o error -->
             <TextBlock DockPanel.Dock="Bottom"
                        Text="{Binding StatusMessage}"
                        Foreground="{StaticResource TxMuted}"
@@ -305,12 +302,11 @@
                       RowStyle="{StaticResource TxRow}">
                 <DataGrid.Columns>
 
-                    <!-- Usuario -->
                     <DataGridTextColumn Header="USUARIO"
                                         Binding="{Binding Username}"
                                         Width="*"/>
 
-                    <!-- Rol: como etiqueta -->
+                    <!-- El rol se ve como una etiqueta -->
                     <DataGridTemplateColumn Header="ROL" Width="180">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -328,12 +324,10 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <!-- Acciones: los comandos están en el UserListVM, no en UserInfo,
-                         por eso se busca el DataContext del UserControl -->
+                    <!-- El comando de editar está en UserListVM, no en cada fila, por eso se busca arriba -->
                     <DataGridTemplateColumn Header="ACCIONES" Width="Auto">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <!-- Eliminar irá dentro de la pantalla de edición -->
                                 <Button Style="{StaticResource TxEditButton}"
                                         HorizontalAlignment="Left"
                                         Command="{Binding DataContext.EditUserCommand,

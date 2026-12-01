@@ -6,18 +6,17 @@
              FontFamily="Inter, Segoe UI"
              UseLayoutRounding="True">
 
-    <!-- Su DataContext es un HomeVM -->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Colores de la app (TxInk, TxOrange, TxCard...) y estilo de iconos -->
+                <!-- Colores y estilos -->
                 <ResourceDictionary Source="/Styles/NavBarStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- Una mesa clicable: sin fondo ni borde, solo su contenido. Al pasar el ratón crece un poco -->
+            <!-- Mesa clicable que crece un poco al pasar el ratón -->
             <Style x:Key="TxMesaButton" TargetType="Button">
                 <Setter Property="Cursor" Value="Hand"/>
-                <Setter Property="Margin" Value="10"/> <!-- separación mínima entre mesas -->
+                <Setter Property="Margin" Value="10"/>
                 <Setter Property="FocusVisualStyle" Value="{StaticResource TxFocusVisual}"/>
                 <Setter Property="Template">
                     <Setter.Value>
@@ -64,11 +63,11 @@
 
     <Grid Margin="32">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Bienvenida -->
-            <RowDefinition Height="*"/>    <!-- Mesas -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- ========== Tarjeta de bienvenida (arriba, centrada) ========== -->
+        <!-- Saludo -->
         <Border Grid.Row="0"
                 HorizontalAlignment="Center"
                 Background="{StaticResource TxCard}"
@@ -83,7 +82,6 @@
 
             <StackPanel Orientation="Horizontal">
 
-                <!-- Icono: sol de día, luna de noche, sobre un círculo naranja suave -->
                 <Border Width="56" Height="56"
                         CornerRadius="28"
                         Background="#FFE6DC"
@@ -98,7 +96,6 @@
                     </Viewbox>
                 </Border>
 
-                <!-- Textos -->
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Text="{Binding Greeting}"
                                FontSize="26"
@@ -121,10 +118,10 @@
             </StackPanel>
         </Border>
 
-        <!-- ========== Mesas del bar (todo el espacio bajo el saludo) ========== -->
+        <!-- Mesas -->
         <Grid Grid.Row="1" Margin="0,24,0,0">
 
-            <!-- Cada mesa en una posición aleatoria, sin solaparse (Controls/RandomPanel.cs) -->
+            <!-- Cada mesa en un sitio al azar (Controls/RandomPanel.cs) -->
             <ItemsControl ItemsSource="{Binding Mesas}" Focusable="False">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -132,7 +129,6 @@
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
-                    <!-- Su DataContext es una Mesa -->
                     <DataTemplate>
                         <Button Style="{StaticResource TxMesaButton}"
                                 Command="{Binding DataContext.AbrirMesaCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -159,7 +155,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <!-- Cargando, sin mesas o error. Se oculta cuando StatusMessage es null -->
+            <!-- Cargando, sin mesas o error -->
             <TextBlock Text="{Binding StatusMessage}"
                        FontSize="14"
                        Foreground="{StaticResource TxMuted}"

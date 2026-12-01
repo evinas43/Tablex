@@ -15,8 +15,6 @@ namespace TableX.Services
         {
             _client = client;
         }
-
-        // GET api/mesas -> todas las mesas (necesita el token).
         
         public async Task<List<Mesa>> GetAllAsync()
         {
@@ -27,7 +25,7 @@ namespace TableX.Services
             return await response.Content.ReadFromJsonAsync<List<Mesa>>() ?? new List<Mesa>();
         }
 
-        // POST api/mesas -> crea una mesa con el primer número libre y la devuelve (necesita token de caja).
+        // Crea la mesa con el primer número libre
  
         public async Task<Mesa> CreateAsync()
         {

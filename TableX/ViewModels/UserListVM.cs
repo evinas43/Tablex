@@ -12,7 +12,7 @@ using TableX.Utilities;
 
 namespace TableX.ViewModels
 {
-    // Lista de usuarios: tabla con usuario, rol y acciones
+    // Pestaña Usuarios
     public class UserListVM : ViewModelBase
     {
         private readonly NavigationVM _navigation;
@@ -26,14 +26,10 @@ namespace TableX.ViewModels
             EditUserCommand = new RelayCommand(p => EditUser(p as UserInfo));
             CrearUsuarioCommand = new RelayCommand(async _ => await CrearUsuarioAsync(), _ => !IsCreating);
 
-            // Se cargan al abrir la pantalla (el ViewModel se crea cada vez que se pulsa la pestaña)
             _ = LoadUsersAsync();
         }
 
-        // ObservableCollection: si se añade o quita un usuario, la tabla se actualiza sola
         public ObservableCollection<UserInfo> Users { get; } = new ObservableCollection<UserInfo>();
-
-        // ---------- Carga desde la API ----------
 
         private async Task LoadUsersAsync()
         {
@@ -55,7 +51,6 @@ namespace TableX.ViewModels
             }
             catch (HttpRequestException ex) when (ex.StatusCode != null)
             {
-                // La API ha respondido con error (401 sin token, 403 sin permiso, 404 ruta mal, 500...)
                 StatusMessage = $"Error del servidor ({(int)ex.StatusCode.Value})";
             }
             catch (HttpRequestException)
@@ -64,7 +59,6 @@ namespace TableX.ViewModels
             }
             catch (TaskCanceledException)
             {
-                // Han pasado los 15 s del Timeout de HttpService
                 StatusMessage = "El servidor no responde";
             }
             catch (Exception ex)
@@ -88,7 +82,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Texto bajo la tabla: cargando, lista vacía o error. null = no se muestra nada
         private string? _statusMessage;
         public string? StatusMessage
         {
@@ -100,12 +93,9 @@ namespace TableX.ViewModels
             }
         }
 
-        // ---------- Acciones ----------
-
-        // Cada fila pasa su UserInfo como CommandParameter
         public RelayCommand EditUserCommand { get; }
 
-        // Panel de edición abierto. null = se ve la tabla; con valor = se ve el panel
+        // null = se ve la tabla; con valor = se ve el panel de editar
         private UserEditVM? _editingUser;
         public UserEditVM? EditingUser
         {
@@ -127,8 +117,7 @@ namespace TableX.ViewModels
 
         private void CloseEditor() => EditingUser = null;
 
-        // El panel ya lo ha guardado en la API: se cambia la fila por el usuario nuevo y se vuelve a la lista.
-        // Se sustituye el objeto entero porque UserInfo no avisa a la tabla si cambian sus propiedades.
+        // Se cambia el objeto entero porque UserInfo no avisa a la tabla si cambia
         private void OnUserSaved(UserInfo oldUser, UserInfo updated)
         {
             var index = Users.IndexOf(oldUser);
@@ -138,7 +127,6 @@ namespace TableX.ViewModels
             CloseEditor();
         }
 
-        // El panel ya lo ha borrado en la API: se quita de la tabla y se vuelve a la lista
         private void OnUserDeleted(UserInfo user)
         {
             Users.Remove(user);
@@ -146,11 +134,8 @@ namespace TableX.ViewModels
             CloseEditor();
         }
 
-        // ---------- Formulario "Añadir usuario" ----------
-
         public RelayCommand CrearUsuarioCommand { get; }
 
-        // Mismos roles que en el panel de editar
         public IReadOnlyList<RoleOption> Roles { get; } = new List<RoleOption>
         {
             new RoleOption("caja", "Caja"),
@@ -168,7 +153,7 @@ namespace TableX.ViewModels
             }
         }
 
-        // 4 dígitos: el login de la app solo acepta PIN de 4 números
+        // 4 números: el login solo deja escribir 4
         private string _newPin = string.Empty;
         public string NewPin
         {
@@ -180,7 +165,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // "caja" o "camarero" (SelectedValue del desplegable)
         private string? _newRole = "camarero";
         public string? NewRole
         {
@@ -192,7 +176,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Error o confirmación bajo el formulario. null = no se muestra
         private string? _formMessage;
         public string? FormMessage
         {
@@ -225,7 +208,7 @@ namespace TableX.ViewModels
 
             var username = NewUsername.Trim();
 
-            // Mismas reglas que la API (CreateUserRequest) + PIN de 4 dígitos para poder entrar en la app
+            // Mismas reglas que la API, y PIN de 4 números para poder entrar
             if (username.Length < 3 || username.Length > 50)
             {
                 FormMessage = "El nombre debe tener entre 3 y 50 caracteres";
@@ -254,7 +237,7 @@ namespace TableX.ViewModels
                 Users.Add(nuevo);
                 StatusMessage = null;
 
-                // Formulario limpio para el siguiente (el rol se mantiene)
+                // Se vacía el formulario (el rol se queda)
                 NewUsername = string.Empty;
                 NewPin = string.Empty;
                 FormMessage = $"Usuario «{nuevo.Username}» creado";
@@ -265,7 +248,6 @@ namespace TableX.ViewModels
             }
             catch (HttpRequestException ex) when (ex.StatusCode != null)
             {
-                // 400 datos no válidos, 401 sin token, 403 sin permiso, 500...
                 FormMessage = $"No se ha podido crear: error del servidor ({(int)ex.StatusCode.Value})";
             }
             catch (HttpRequestException)

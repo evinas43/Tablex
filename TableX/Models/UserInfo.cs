@@ -1,6 +1,6 @@
 ﻿namespace TableX.Models
 {
-    // Usuario tal como lo devuelve la API (UserDto): { "id": 1, "username": "caja", "role": "caja" }
+    // Usuario como viene de la API
     public class UserInfo
     {
         public int Id { get; set; }

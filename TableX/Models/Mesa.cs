@@ -1,6 +1,6 @@
 namespace TableX.Models
 {
-    // Mesa tal como la devuelve la API (MesaDto): { "id": 1, "numero": 3 }
+    // Mesa como viene de la API
     public class Mesa
     {
         public int Id { get; set; }

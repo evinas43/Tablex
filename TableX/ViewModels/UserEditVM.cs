@@ -10,7 +10,7 @@ using TableX.Utilities;
 
 namespace TableX.ViewModels
 {
-    // Una opción del desplegable de rol: el valor que entiende la API y el texto que se ve
+    // Opción del desplegable de rol
     public class RoleOption
     {
         public RoleOption(string value, string label)
@@ -23,8 +23,7 @@ namespace TableX.ViewModels
         public string Label { get; }
     }
 
-    // Panel para editar un usuario: cambiar nombre y rol, o eliminarlo.
-    // Lo abre UserListVM al pulsar el lápiz y se muestra en lugar de la tabla.
+    // Panel para editar o borrar un usuario (sale al pulsar el lápiz)
     public class UserEditVM : ViewModelBase
     {
         private readonly UserInfo _user;
@@ -42,7 +41,7 @@ namespace TableX.ViewModels
             _onSaved = onSaved;
             _onDeleted = onDeleted;
 
-            // Copias para editar: el UserInfo de la tabla no cambia hasta guardar
+            // Copias: la tabla no cambia hasta que se guarda
             _username = user.Username ?? string.Empty;
             _role = user.Role;
 
@@ -51,25 +50,19 @@ namespace TableX.ViewModels
             DeleteCommand = new RelayCommand(async _ => await DeleteAsync(), _ => !IsSelf && !IsBusy);
         }
 
-        // ---------- Datos que se muestran ----------
-
-        // Nombre original (cabecera del panel)
         public string OriginalName => _user.Username ?? string.Empty;
 
         public int Id => _user.Id;
 
-        // Roles que se pueden elegir
         public IReadOnlyList<RoleOption> Roles { get; } = new List<RoleOption>
         {
             new RoleOption("caja", "Caja"),
             new RoleOption("camarero", "Camarero"),
         };
 
-        // ¿Es el usuario con la sesión iniciada? No se puede eliminar a sí mismo
+        // No se puede borrar a sí mismo
         public bool IsSelf =>
             string.Equals(_user.Username, SessionUser.Username, StringComparison.OrdinalIgnoreCase);
-
-        // ---------- Campos editables ----------
 
         private string _username;
         public string Username
@@ -82,7 +75,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Se enlaza con SelectedValue del desplegable ("caja" o "camarero")
         private string? _role;
         public string? Role
         {
@@ -98,8 +90,6 @@ namespace TableX.ViewModels
             !string.IsNullOrWhiteSpace(Username) &&
             (Username.Trim() != OriginalName || Role != _user.Role);
 
-        // ---------- Estado ----------
-
         private bool _isBusy;
         public bool IsBusy
         {
@@ -111,7 +101,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Texto de resultado o error bajo los campos. null = no se muestra
         private string? _statusMessage;
         public string? StatusMessage
         {
@@ -123,8 +112,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // ---------- Acciones ----------
-
         public RelayCommand BackCommand { get; }
         public RelayCommand SaveCommand { get; }
         public RelayCommand DeleteCommand { get; }
@@ -133,7 +120,7 @@ namespace TableX.ViewModels
         {
             var username = Username.Trim();
 
-            // Mismas reglas que la API (UpdateUserRequest): nombre de 3 a 50 caracteres y un rol
+            // Mismas reglas que la API
             if (username.Length < 3 || username.Length > 50)
             {
                 StatusMessage = "El nombre debe tener entre 3 y 50 caracteres";
@@ -153,14 +140,13 @@ namespace TableX.ViewModels
 
                 var updated = await _users.UpdateAsync(_user.Id, username, Role);
 
-                // Si se ha editado a sí mismo, la sesión pasa a tener el nombre y rol nuevos
+                // Si se edita a sí mismo, se actualiza la sesión
                 if (IsSelf)
                 {
                     SessionUser.Username = updated.Username;
                     SessionUser.Role = updated.Role;
                 }
 
-                // Cambia la fila de la tabla y vuelve a la lista
                 _onSaved(_user, updated);
             }
             catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Conflict)
@@ -169,7 +155,6 @@ namespace TableX.ViewModels
             }
             catch (HttpRequestException ex) when (ex.StatusCode != null)
             {
-                // 400 datos no válidos, 401 sin token, 403 sin permiso, 404 ya no existe, 500...
                 StatusMessage = $"No se ha podido guardar: error del servidor ({(int)ex.StatusCode.Value})";
             }
             catch (HttpRequestException)
@@ -209,12 +194,10 @@ namespace TableX.ViewModels
 
                 await _users.DeleteAsync(_user.Id);
 
-                // Lo quita de la tabla y vuelve a la lista
                 _onDeleted(_user);
             }
             catch (HttpRequestException ex) when (ex.StatusCode != null)
             {
-                // 401 sin token, 403 sin permiso, 404 ya no existe, 500...
                 StatusMessage = $"No se ha podido eliminar: error del servidor ({(int)ex.StatusCode.Value})";
             }
             catch (HttpRequestException)

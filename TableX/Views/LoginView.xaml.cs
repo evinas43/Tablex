@@ -11,9 +11,6 @@ using TableX.ViewModels;
 
 namespace TableX.Views
 {
-    /// <summary>
-    /// Lógica de interacción para LoginView.xaml
-    /// </summary>
     public partial class LoginView : UserControl
     {
         private int _toastVersion;
@@ -22,15 +19,12 @@ namespace TableX.Views
         {
             InitializeComponent();
 
-            // Me suscribo al cargar y me desuscribo al salir de la vista
             Loaded += (s, e) => ToastService.Instance.OnShowToast += ShowToast;
             Unloaded += (s, e) => ToastService.Instance.OnShowToast -= ShowToast;
         }
 
-        // ---------- PIN (teclado físico) ----------
-
-        // Además del teclado en pantalla, se puede escribir el PIN con el teclado.
-        // Si el foco está en el campo de usuario, las teclas van a ese campo (el usuario puede tener números).
+        // También se puede escribir el PIN con el teclado del PC.
+        // Si estás en el campo de usuario, las teclas van a ese campo.
         protected override void OnPreviewKeyDown(KeyEventArgs e)
         {
             base.OnPreviewKeyDown(e);
@@ -52,15 +46,13 @@ namespace TableX.Views
             e.Handled = true;
         }
 
-        // ---------- TOAST ----------
-
         public async void ShowToast(string message, string type = "info")
         {
             int version = ++_toastVersion;
 
             ToastText.Text = message;
 
-            // Icono, colores y "sacudida" según el tipo
+            // Icono y colores según el tipo de aviso
             double shake = 0;
 
             switch (type)
@@ -113,7 +105,7 @@ namespace TableX.Views
 
             await Task.Delay(2500);
 
-            // Si mientras tanto ha salido otro toast, no lo escondemos
+            // Si ha salido otro aviso mientras tanto, no se esconde
             if (version == _toastVersion)
                 ((Storyboard)Resources["HideToast"]).Begin(this);
         }

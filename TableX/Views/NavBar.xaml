@@ -4,7 +4,7 @@
              FontFamily="Inter, Segoe UI"
              UseLayoutRounding="True">
 
-    <!-- Su DataContext es el ShellVM. El aspecto está en Styles/NavBarStyles.xaml -->
+    <!-- Los estilos están en Styles/NavBarStyles.xaml -->
     <UserControl.Resources>
         <ResourceDictionary Source="/Styles/NavBarStyles.xaml"/>
     </UserControl.Resources>

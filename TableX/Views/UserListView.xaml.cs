@@ -13,14 +13,14 @@ namespace TableX.Views
             DataContextChanged += OnDataContextChanged;
         }
 
-        // PasswordBox no permite Binding en Password (por seguridad): se pasa a mano al ViewModel
+        // PasswordBox no deja hacer Binding, así que el PIN se pasa a mano
         private void PinBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
             if (DataContext is UserListVM vm)
                 vm.NewPin = PinBox.Password;
         }
 
-        // Escucha al ViewModel para vaciar la caja cuando él vacía el PIN (después de crear un usuario)
+        // Para vaciar la caja cuando se crea un usuario
         private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (e.OldValue is UserListVM oldVm)

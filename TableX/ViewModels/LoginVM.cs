@@ -21,7 +21,6 @@ namespace TableX.ViewModels
 
             LoginCommand = new RelayCommand(async _ => await Login());
 
-            // Teclado numérico del PIN
             AddDigitCommand = new RelayCommand(p => AddDigit(p as string));
             DeleteDigitCommand = new RelayCommand(_ => DeleteDigit());
             ClearPinCommand = new RelayCommand(_ => ClearPin());
@@ -33,8 +32,6 @@ namespace TableX.ViewModels
         public RelayCommand ClearPinCommand { get; }
 
         public string? Username { get; set; }
-
-        // ---------- PIN ----------
 
         public const int PinLength = 4;
 
@@ -51,13 +48,12 @@ namespace TableX.ViewModels
             }
         }
 
-        // Un bool por cada círculo: true = dígito escrito
+        // Un círculo por número: lleno si ya está escrito
         public bool[] PinDots => Enumerable.Range(0, PinLength).Select(i => i < _pin.Length).ToArray();
 
-        // Texto "2/4" de la esquina
         public string PinCounter => $"{_pin.Length}/{PinLength}";
 
-        // Públicos para que la vista los use también con el teclado físico
+        // Públicos para usarlos también con el teclado del PC
         public void AddDigit(string? digit)
         {
             if (digit is { Length: 1 } && digit[0] >= '0' && digit[0] <= '9' && _pin.Length < PinLength)
@@ -74,7 +70,7 @@ namespace TableX.ViewModels
 
         private async Task Login()
         {
-            // Evita lanzar dos logins a la vez (p. ej. pulsando Enter varias veces)
+            // Para no hacer dos logins a la vez (pulsando Enter varias veces)
             if (IsLoading)
                 return;
 
@@ -104,20 +100,17 @@ namespace TableX.ViewModels
                     return;
                 }
 
-                // El login ya trae el usuario con su rol, no hace falta llamar a /Me
                 SessionUser.Username = login.User?.Username ?? Username.Trim();
                 SessionUser.Role = login.User?.Role;
                 SessionUser.Token = login.Token;
 
                 HttpService.SetToken(login.Token);
 
-                // Navegar al home
-                // (si quieres separar Caja y Camarero, aquí puedes decidir según SessionUser.Role)
+                // Entra a la app. Aquí se podría separar Caja y Camarero según el rol
                 _navigation.CurrentView = new ShellVM(_navigation);
             }
             catch (HttpRequestException ex) when (ex.StatusCode != null)
             {
-                // La API ha respondido, pero con un error (404 ruta mal, 400 datos mal, 500...)
                 ToastService.Instance.Show($"Error del servidor ({(int)ex.StatusCode.Value})", "error");
             }
             catch (HttpRequestException ex) when (ex.InnerException is AuthenticationException)
@@ -127,12 +120,11 @@ namespace TableX.ViewModels
             }
             catch (HttpRequestException)
             {
-                // La API no está levantada o la URL de HttpService está mal
+                // La API no está encendida o la URL está mal
                 ToastService.Instance.Show("No se puede conectar con el servidor", "error");
             }
             catch (TaskCanceledException)
             {
-                // Han pasado los 15 s del Timeout de HttpService
                 ToastService.Instance.Show("El servidor no responde", "error");
             }
             catch (Exception ex)
@@ -145,7 +137,6 @@ namespace TableX.ViewModels
             }
         }
 
-        // Spinner
         private bool _isLoading;
         public bool IsLoading
         {

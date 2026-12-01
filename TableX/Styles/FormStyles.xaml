@@ -2,15 +2,13 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:util="clr-namespace:TableX.Utilities">
 
-    <!-- Estilos de formularios: botones, campos de texto y desplegables.
-         Incluye NavBarStyles para tener los colores (TxOrange, TxInk, TxLine...) -->
+    <!-- Estilos de formularios (los colores vienen de NavBarStyles) -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Styles/NavBarStyles.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
     <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
 
-    <!-- Título pequeño encima de un campo -->
     <Style x:Key="TxFieldLabel" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TxText}"/>
         <Setter Property="FontSize" Value="14"/>
@@ -18,11 +16,8 @@
         <Setter Property="Margin" Value="0,20,0,8"/>
     </Style>
 
-    <!-- ========== Botones con icono ==========
-         El icono se pasa en Tag con un trazado de NavIcons:
-         <Button Tag="{x:Static util:NavIcons.Save}" Content="Guardar"/> -->
+    <!-- Botones con icono: el icono se pasa en Tag -->
 
-    <!-- Botón principal: naranja -->
     <Style x:Key="TxPrimaryButton" TargetType="Button">
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="Background" Value="{StaticResource TxOrange}"/>
@@ -66,7 +61,6 @@
         </Setter>
     </Style>
 
-    <!-- Botón secundario: blanco con borde -->
     <Style x:Key="TxOutlineButton" TargetType="Button" BasedOn="{StaticResource TxPrimaryButton}">
         <Setter Property="Foreground" Value="{StaticResource TxText}"/>
         <Setter Property="Background" Value="White"/>
@@ -79,7 +73,6 @@
         </Style.Triggers>
     </Style>
 
-    <!-- Botón "Volver": flecha naranja + texto, sin fondo -->
     <Style x:Key="TxBackButton" TargetType="Button">
         <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
         <Setter Property="Background" Value="Transparent"/>
@@ -115,8 +108,6 @@
         </Setter>
     </Style>
 
-    <!-- ========== Campo de texto ========== -->
-
     <Style x:Key="TxTextBox" TargetType="TextBox">
         <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
         <Setter Property="Background" Value="White"/>
@@ -151,7 +142,7 @@
         </Setter>
     </Style>
 
-    <!-- Campo de contraseña/PIN: mismo aspecto que TxTextBox, pero muestra puntos -->
+    <!-- Como TxTextBox pero con puntos (para el PIN) -->
     <Style x:Key="TxPasswordBox" TargetType="PasswordBox">
         <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
         <Setter Property="Background" Value="White"/>
@@ -186,9 +177,7 @@
         </Setter>
     </Style>
 
-    <!-- ========== Desplegable ==========
-         Icono a la izquierda en Tag (trazado de NavIcons) y flecha a la derecha.
-         Usa ItemTemplate (no DisplayMemberPath) para que el texto elegido se vea igual que en la lista. -->
+    <!-- Desplegable: el icono de la izquierda se pasa en Tag -->
 
     <Style x:Key="TxComboBoxItem" TargetType="ComboBoxItem">
         <Setter Property="Foreground" Value="{StaticResource TxInk}"/>
@@ -228,7 +217,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBox">
                     <Grid>
-                        <!-- Toda la caja es clicable y abre/cierra la lista -->
+                        <!-- Toda la caja abre y cierra la lista -->
                         <ToggleButton Focusable="False"
                                       ClickMode="Press"
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay,
@@ -252,7 +241,7 @@
                             </ToggleButton.Template>
                         </ToggleButton>
 
-                        <!-- Icono + elemento elegido + flecha (no reciben clics: pasan al ToggleButton) -->
+                        <!-- No pillan clics, así llegan a la caja -->
                         <DockPanel Margin="16,0" IsHitTestVisible="False">
                             <Viewbox DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,14,0">
                                 <Canvas Width="24" Height="24">
@@ -273,7 +262,6 @@
                                               VerticalAlignment="Center"/>
                         </DockPanel>
 
-                        <!-- Lista desplegada -->
                         <Popup IsOpen="{TemplateBinding IsDropDownOpen}"
                                Placement="Bottom"
                                AllowsTransparency="True"
