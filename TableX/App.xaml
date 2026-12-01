@@ -20,6 +20,14 @@
             <views:HomeView/>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type vm:MesasVM}">
+            <views:MesasView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ProductosVM}">
+            <views:ProductosView/>
+        </DataTemplate>
+
         <DataTemplate DataType="{x:Type vm:UserListVM}">
             <views:UserListView/>
         </DataTemplate>
