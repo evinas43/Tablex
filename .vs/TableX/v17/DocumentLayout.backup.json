@@ -3,20 +3,35 @@
   "WorkspaceRootPath": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\shellvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\viewmodels\\shellvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\faeer\\AppData\\Local\\Temp\\.vsdbgsrc\\2c2dbd0e8613db5547a15cc48351e3de58ea1cb004f2006ca6c634e3eb5ff18c\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\services\\mesaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\services\\mesaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\views\\userlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\views\\userlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\views\\productosview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\views\\productosview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\views\\mesasview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\views\\mesasview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\productosvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\viewmodels\\productosvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\shellvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\viewmodels\\shellvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\mesasvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\viewmodels\\mesasvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\services\\mesaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\services\\mesaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\homevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -29,10 +44,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\services\\httpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\services\\httpservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\views\\userlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|solutionrelative:tablex\\views\\userlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{0466A1CB-1FA8-473F-B5FF-41ECAC30AF79}|TableX\\TableX.csproj|c:\\users\\faeer\\onedrive\\escritorio\\tablex_wpf\\tablex\\tablex\\viewmodels\\userlistvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -130,7 +141,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 13,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -158,7 +169,45 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "XamlReader.cs",
+              "DocumentMoniker": "C:\\Users\\faeer\\AppData\\Local\\Temp\\.vsdbgsrc\\2c2dbd0e8613db5547a15cc48351e3de58ea1cb004f2006ca6c634e3eb5ff18c\\XamlReader.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\2c2dbd0e8613db5547a15cc48351e3de58ea1cb004f2006ca6c634e3eb5ff18c\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\faeer\\AppData\\Local\\Temp\\.vsdbgsrc\\2c2dbd0e8613db5547a15cc48351e3de58ea1cb004f2006ca6c634e3eb5ff18c\\XamlReader.cs [Solo lectura]",
+              "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\2c2dbd0e8613db5547a15cc48351e3de58ea1cb004f2006ca6c634e3eb5ff18c\\XamlReader.cs [Solo lectura]",
+              "ViewState": "AgIAAOkBAAAAAAAAAAAAAP4BAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T15:18:35.199Z",
+              "EditorCaption": " [Solo lectura]"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "ProductosView.xaml",
+              "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\ProductosView.xaml",
+              "RelativeDocumentMoniker": "TableX\\Views\\ProductosView.xaml",
+              "ToolTip": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\ProductosView.xaml",
+              "RelativeToolTip": "TableX\\Views\\ProductosView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-01T14:53:16.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ProductosVM.cs",
+              "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\ProductosVM.cs",
+              "RelativeDocumentMoniker": "TableX\\ViewModels\\ProductosVM.cs",
+              "ToolTip": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\ProductosVM.cs",
+              "RelativeToolTip": "TableX\\ViewModels\\ProductosVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T14:53:13.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "MesasView.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\MesasView.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\MesasView.xaml",
@@ -170,7 +219,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "MesasVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\MesasVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\MesasVM.cs",
@@ -178,11 +227,12 @@
               "RelativeToolTip": "TableX\\ViewModels\\MesasVM.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-24T16:10:16.434Z"
+              "WhenOpened": "2026-11-24T16:10:16.434Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "MesaService.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Services\\MesaService.cs",
               "RelativeDocumentMoniker": "TableX\\Services\\MesaService.cs",
@@ -195,7 +245,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "HomeView.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\HomeView.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\HomeView.xaml",
@@ -206,18 +256,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
               "Title": "UserListView.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\UserListView.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\UserListView.xaml",
               "ToolTip": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\UserListView.xaml",
               "RelativeToolTip": "TableX\\Views\\UserListView.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-10T15:11:46.792Z"
+              "WhenOpened": "2026-11-10T15:11:46.792Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "UserListVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\UserListVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\UserListVM.cs",
@@ -229,7 +280,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "NavIcons.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Utilities\\NavIcons.cs",
               "RelativeDocumentMoniker": "TableX\\Utilities\\NavIcons.cs",
@@ -241,20 +292,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "ShellVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\ShellVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\ShellVM.cs",
               "ToolTip": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\ShellVM.cs",
               "RelativeToolTip": "TableX\\ViewModels\\ShellVM.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAuwBUAAAA4AAAAAAAAAA==",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAowCMAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-10T14:57:25.542Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "NavItemVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\NavItemVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\NavItemVM.cs",
@@ -266,7 +317,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "NavBar.xaml.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\NavBar.xaml.cs",
               "RelativeDocumentMoniker": "TableX\\Views\\NavBar.xaml.cs",
@@ -278,7 +329,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "NavBar.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\NavBar.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\NavBar.xaml",
@@ -289,7 +340,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "ShellView.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\ShellView.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\ShellView.xaml",
@@ -300,7 +351,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "NavigationVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\NavigationVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\NavigationVM.cs",
@@ -312,7 +363,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "HomeVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\HomeVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\HomeVM.cs",
@@ -324,7 +375,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "App.xaml.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\App.xaml.cs",
               "RelativeDocumentMoniker": "TableX\\App.xaml.cs",
@@ -336,7 +387,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "App.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\App.xaml",
               "RelativeDocumentMoniker": "TableX\\App.xaml",
@@ -348,7 +399,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "App.config",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\App.config",
               "RelativeDocumentMoniker": "TableX\\App.config",
@@ -360,7 +411,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "ViewModelBase.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Utilities\\ViewModelBase.cs",
               "RelativeDocumentMoniker": "TableX\\Utilities\\ViewModelBase.cs",
@@ -372,7 +423,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "RelayCommand.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Utilities\\RelayCommand.cs",
               "RelativeDocumentMoniker": "TableX\\Utilities\\RelayCommand.cs",
@@ -384,7 +435,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "UserService.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Services\\UserService.cs",
               "RelativeDocumentMoniker": "TableX\\Services\\UserService.cs",
@@ -396,7 +447,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 10,
               "Title": "HttpService.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Services\\HttpService.cs",
               "RelativeDocumentMoniker": "TableX\\Services\\HttpService.cs",
@@ -408,7 +459,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "AuthService.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Services\\AuthService.cs",
               "RelativeDocumentMoniker": "TableX\\Services\\AuthService.cs",
@@ -420,7 +471,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "LoginResponse.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Models\\LoginResponse.cs",
               "RelativeDocumentMoniker": "TableX\\Models\\LoginResponse.cs",
@@ -432,7 +483,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "SessionUser.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Models\\SessionUser.cs",
               "RelativeDocumentMoniker": "TableX\\Models\\SessionUser.cs",
@@ -444,7 +495,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "UserInfo.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Models\\UserInfo.cs",
               "RelativeDocumentMoniker": "TableX\\Models\\UserInfo.cs",
@@ -456,7 +507,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "LoginVM.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\ViewModels\\LoginVM.cs",
               "RelativeDocumentMoniker": "TableX\\ViewModels\\LoginVM.cs",
@@ -468,7 +519,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": "LoginView.xaml.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\LoginView.xaml.cs",
               "RelativeDocumentMoniker": "TableX\\Views\\LoginView.xaml.cs",
@@ -480,7 +531,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "LoginView.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\Views\\LoginView.xaml",
               "RelativeDocumentMoniker": "TableX\\Views\\LoginView.xaml",
@@ -491,7 +542,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "MainWindow.xaml",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\MainWindow.xaml",
               "RelativeDocumentMoniker": "TableX\\MainWindow.xaml",
@@ -502,7 +553,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\faeer\\OneDrive\\Escritorio\\Tablex_WPF\\TableX\\TableX\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "TableX\\MainWindow.xaml.cs",

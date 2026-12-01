@@ -9,8 +9,8 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Colores de la app (TxInk, TxCard, TxLine...) -->
-                <ResourceDictionary Source="/Styles/NavBarStyles.xaml"/>
+                <!-- Campos del formulario (TxTextBox, TxComboBox...) y colores de la app (TxInk, TxCard, TxLine...) -->
+                <ResourceDictionary Source="/Styles/FormStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Cabecera de columna -->
@@ -83,6 +83,58 @@
                     </Setter.Value>
                 </Setter>
             </Style>
+
+            <!-- Tarjeta: fondo claro, borde fino, esquinas redondeadas y sombra suave (igual que en Mesas y Productos) -->
+            <Style x:Key="TxCardBorder" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource TxCard}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource TxLine}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="Padding" Value="24,20"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="4" Direction="270"
+                                          Color="#000000" Opacity="0.06"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Botón "+": cuadrado naranja (igual que en Productos) -->
+            <Style x:Key="TxAddButton" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Width="50" Height="50" CornerRadius="12"
+                                    Background="{StaticResource TxOrange}">
+                                <Path Data="M0,8 H16 M8,0 V16" Stroke="White" StrokeThickness="2.5"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#E84E1C"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Texto que se oculta cuando está vacío (mensaje del formulario) -->
+            <Style x:Key="TxHiddenWhenEmpty" TargetType="TextBlock">
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                    <Trigger Property="Text" Value="{x:Null}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -104,8 +156,9 @@
             </Style>
         </Grid.Style>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/> <!-- Título -->
+            <RowDefinition Height="Auto"/> <!-- Añadir usuario -->
+            <RowDefinition Height="*"/>    <!-- Tabla -->
         </Grid.RowDefinitions>
 
         <TextBlock Text="Usuarios"
@@ -114,8 +167,100 @@
                    Foreground="{StaticResource TxInk}"
                    Margin="0,0,0,16"/>
 
+        <!-- Tarjeta "Añadir usuario" -->
+        <Border Grid.Row="1" Style="{StaticResource TxCardBorder}" Margin="0,0,0,20">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="48" Height="48"
+                            CornerRadius="24"
+                            Background="#FFE6DC"
+                            Margin="0,0,16,0">
+                        <Viewbox Width="22" Height="22">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="{Binding Source={x:Static util:NavIcons.User}}"
+                                      Stroke="{StaticResource TxOrange}"
+                                      Style="{StaticResource TxIconPath}"/>
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Añadir usuario"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TxInk}"/>
+                        <TextBlock Text="Escribe el nombre, un PIN de 4 números y elige el rol"
+                                   FontSize="13.5"
+                                   Foreground="{StaticResource TxMuted}"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Campos: nombre, PIN, rol y botón "+" -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource TxFieldLabel}" Text="Nombre de usuario"/>
+                        <TextBox Style="{StaticResource TxTextBox}"
+                                 Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource TxFieldLabel}" Text="PIN"/>
+                        <!-- PasswordBox no admite Binding: el PIN se pasa al ViewModel en el code-behind -->
+                        <PasswordBox x:Name="PinBox"
+                                     Style="{StaticResource TxPasswordBox}"
+                                     MaxLength="4"
+                                     PasswordChanged="PinBox_PasswordChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource TxFieldLabel}" Text="Rol"/>
+                        <ComboBox Style="{StaticResource TxComboBox}"
+                                  Tag="{x:Static util:NavIcons.Shield}"
+                                  ItemsSource="{Binding Roles}"
+                                  SelectedValuePath="Value"
+                                  SelectedValue="{Binding NewRole}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Label}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <Button Grid.Column="3"
+                            Style="{StaticResource TxAddButton}"
+                            Command="{Binding CrearUsuarioCommand}"
+                            IsDefault="True"
+                            VerticalAlignment="Bottom"
+                            ToolTip="Añadir usuario"
+                            AutomationProperties.Name="Añadir usuario"/>
+                </Grid>
+
+                <!-- Error o confirmación. Se oculta cuando FormMessage es null -->
+                <TextBlock Text="{Binding FormMessage}"
+                           Style="{StaticResource TxHiddenWhenEmpty}"
+                           FontSize="13.5"
+                           Foreground="{StaticResource TxOrange}"
+                           Margin="0,12,0,0"/>
+            </StackPanel>
+        </Border>
+
         <!-- Tarjeta con la tabla -->
-        <Border Grid.Row="1"
+        <Border Grid.Row="2"
                 Background="{StaticResource TxCard}"
                 BorderBrush="{StaticResource TxLine}"
                 BorderThickness="1"

@@ -59,5 +59,17 @@ namespace TableX.Services
             return await response.Content.ReadFromJsonAsync<UserInfo>()
                 ?? new UserInfo { Id = id, Username = username, Role = role };
         }
+
+        // POST api/users/register -> crea el usuario y lo devuelve (necesita token de caja).
+        // Si la API responde con error (400, 401, 403, 409 nombre repetido...) lanza HttpRequestException con su StatusCode.
+        public async Task<UserInfo> CreateAsync(string username, string password, string role)
+        {
+            var response = await _client.PostAsJsonAsync("api/users/register", new { username, password, role });
+
+            response.EnsureSuccessStatusCode();
+
+            return await response.Content.ReadFromJsonAsync<UserInfo>()
+                ?? new UserInfo { Username = username, Role = role };
+        }
     }
 }
